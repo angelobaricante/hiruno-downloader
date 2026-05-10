@@ -1,0 +1,62 @@
+name: HirunoDownloader
+options:
+  bundleIdPrefix: app.hiruno
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+  configs:
+    Debug:
+      CODE_SIGN_STYLE: Automatic
+      CODE_SIGN_IDENTITY: "-"
+      DEVELOPMENT_TEAM: ""
+      ENABLE_HARDENED_RUNTIME: NO
+    Release:
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: "Developer ID Application"
+      DEVELOPMENT_TEAM: "VV9H6X2WST"
+      ENABLE_HARDENED_RUNTIME: YES
+      OTHER_CODE_SIGN_FLAGS: "--timestamp --options=runtime"
+
+targets:
+  HirunoDownloader:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: HirunoDownloader
+        excludes:
+          - "Resources"
+          - "Resources/**"
+      - path: HirunoDownloader/Resources/yt-dlp_macos
+        buildPhase: resources
+      - path: HirunoDownloader/Resources/ffmpeg
+        buildPhase: resources
+    info:
+      path: HirunoDownloader/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        NSHighResolutionCapable: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.hiruno.downloader
+        PRODUCT_NAME: HirunoDownloader
+        INFOPLIST_FILE: HirunoDownloader/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_ENTITLEMENTS: signing/HirunoDownloader.entitlements

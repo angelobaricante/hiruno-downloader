@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Allow spawning bundled child binaries (yt-dlp, ffmpeg) -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <!-- The bundled yt-dlp_macos is a PyInstaller-frozen binary that
+         unpacks Python at runtime; it needs unsigned executable memory. -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+</dict>
+</plist>
